@@ -75,7 +75,9 @@ prepare_src() {
   elif [ "${kv_numbers[0]}" -ge 5 ] && [ "${kv_numbers[1]}" -ge 4 ]; then
     echo "Using 5.4+ patch..."
     patch="000-enable-alx-wol-5.4.x.patch"
-    offset=6
+    # this patch file uses short "a/ethtool.c" style paths, so only one
+    # leading path component may be stripped (see issue #2)
+    offset=1
   # newer patch for kernel 4.18 and up
   elif [ "${kv_numbers[0]}" -ge 4 ] && [ "${kv_numbers[1]}" -ge 18 ] || [ "${kv_numbers[0]}" -ge 5 ] && [ "${kv_numbers[1]}" -lt 4 ]; then
     echo "Using 4.18+ patch..."
